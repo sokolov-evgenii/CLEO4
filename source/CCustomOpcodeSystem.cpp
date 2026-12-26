@@ -2571,7 +2571,8 @@ namespace CLEO {
 	{
 		CPed *struc;
 		*thread >> struc;
-		*thread << GetPedPool().GetRef(struc);
+		// a pointer that is not an entry of the pool (stale, freed, garbage) gave an index past the pool's byte map
+		*thread << (GetPedPool().IsObjectValid(struc) ? GetPedPool().GetRef(struc) : -1);
 		return OR_CONTINUE;
 	}
 
@@ -2580,7 +2581,8 @@ namespace CLEO {
 	{
 		CVehicle *struc;
 		*thread >> struc;
-		*thread << GetVehiclePool().GetRef(struc);
+		// a pointer that is not an entry of the pool (stale, freed, garbage) gave an index past the pool's byte map
+		*thread << (GetVehiclePool().IsObjectValid(struc) ? GetVehiclePool().GetRef(struc) : -1);
 		return OR_CONTINUE;
 	}
 
@@ -2589,7 +2591,8 @@ namespace CLEO {
 	{
 		CObject *struc;
 		*thread >> struc;
-		*thread << GetObjectPool().GetRef(struc);
+		// a pointer that is not an entry of the pool (stale, freed, garbage) gave an index past the pool's byte map
+		*thread << (GetObjectPool().IsObjectValid(struc) ? GetObjectPool().GetRef(struc) : -1);
 		return OR_CONTINUE;
 	}
 
